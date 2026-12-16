@@ -1118,6 +1118,13 @@
               <i class="fa-solid fa-layer-group w-4"></i> Quản lý Dịch vụ
             </button>
             <button
+              onclick="switchAdminTab('vouchers')"
+              data-atab="vouchers"
+              class="admin-nav-btn btn-smooth w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 flex items-center gap-3"
+            >
+              <i class="fa-solid fa-ticket w-4"></i> Quản lý Voucher
+            </button>
+            <button
               onclick="switchAdminTab('schedules')"
               data-atab="schedules"
               class="admin-nav-btn btn-smooth w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 flex items-center gap-3"
@@ -1248,6 +1255,32 @@
             </div>
             <div
               id="admin-services-list"
+              class="grid grid-cols-1 md:grid-cols-2 gap-4"
+            ></div>
+          </div>
+          <!-- Admin 5b: Vouchers Management -->
+          <div
+            id="admin-panel-vouchers"
+            class="hidden space-y-4 animate-fade-up"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-extrabold text-slate-900">
+                  Quản lý Mã giảm giá (Voucher)
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Tạo mã giảm theo % hoặc số tiền cụ thể, tự động phân phối theo nhóm khách hàng.
+                </p>
+              </div>
+              <button
+                onclick="openAdminVoucherModal()"
+                class="btn-smooth btn-cta glow-violet bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2"
+              >
+                <i class="fa-solid fa-plus"></i> Tạo voucher mới
+              </button>
+            </div>
+            <div
+              id="admin-vouchers-list"
               class="grid grid-cols-1 md:grid-cols-2 gap-4"
             ></div>
           </div>
@@ -1453,44 +1486,7 @@
             Đăng nhập
           </button>
 
-          <div class="pt-3 border-t border-slate-100">
-            <div
-              class="text-[11px] font-bold text-slate-400 uppercase mb-2 text-center"
-            >
-              Điền nhanh tài khoản Demo (1 chạm)
-            </div>
-            <div class="grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onclick="quickFillLogin('admin@homecare.vn', 'admin123')"
-                class="btn-smooth px-2.5 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 font-bold border border-violet-200 text-left"
-              >
-                <i class="fa-solid fa-crown mr-1"></i> Admin
-              </button>
-              <button
-                type="button"
-                onclick="quickFillLogin('tuan@gmail.com', '123456')"
-                class="btn-smooth px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold border border-teal-200 text-left"
-              >
-                <i class="fa-solid fa-user mr-1"></i> KH Lê Minh Tuấn
-              </button>
-              <button
-                type="button"
-                onclick="quickFillLogin('an.tho@homecare.vn', '123456')"
-                class="btn-smooth px-2.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold border border-blue-200 text-left"
-              >
-                <i class="fa-solid fa-screwdriver-wrench mr-1"></i> NV Nguyễn
-                Văn An
-              </button>
-              <button
-                type="button"
-                onclick="quickFillLogin('mai.tho@homecare.vn', '123456')"
-                class="btn-smooth px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold border border-indigo-200 text-left"
-              >
-                <i class="fa-solid fa-broom mr-1"></i> NV Trần Thị Mai
-              </button>
-            </div>
-          </div>
+          
         </form>
 
         <!-- REGISTER -->
@@ -2354,6 +2350,139 @@
         </form>
       </div>
     </div>
+    <!-- 10b. ADMIN VOUCHER MODAL -->
+    <div
+      id="modal-admin-voucher"
+      class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="modal-pop bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200"
+      >
+        <h3 class="text-base font-extrabold text-slate-900 mb-4">
+          <i class="fa-solid fa-ticket text-violet-600 mr-1.5"></i>Tạo mã giảm giá mới
+        </h3>
+        <form onsubmit="submitAdminVoucher(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >Mã Voucher <span class="text-rose-500">*</span></label
+              >
+              <input
+                type="text"
+                id="av-code"
+                required
+                placeholder="VD: GIAM20, VIP100K"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase font-bold"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >Loại giảm giá</label
+              >
+              <select
+                id="av-type"
+                onchange="onAdminVoucherTypeChange()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold"
+              >
+                <option value="percent">Giảm theo phần trăm (%)</option>
+                <option value="fixed">Giảm số tiền cụ thể (VNĐ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1"
+              >Tên / Mô tả ưu đãi <span class="text-rose-500">*</span></label
+            >
+            <input
+              type="text"
+              id="av-title"
+              required
+              placeholder="VD: Giảm 20% tri ân khách hàng thân thiết"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                id="av-value-label"
+                class="block text-xs font-bold text-slate-700 mb-1"
+                >Mức giảm (%) <span class="text-rose-500">*</span></label
+              >
+              <input
+                type="number"
+                id="av-value"
+                required
+                min="1"
+                placeholder="VD: 20"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-violet-700"
+              />
+            </div>
+            <div id="av-max-wrap">
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >Giảm tối đa (VNĐ)</label
+              >
+              <input
+                type="number"
+                id="av-max"
+                min="0"
+                step="10000"
+                value="100000"
+                placeholder="0 = không giới hạn"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >Đơn tối thiểu (VNĐ)</label
+              >
+              <input
+                type="number"
+                id="av-min"
+                min="0"
+                step="10000"
+                value="0"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >Nhóm khách áp dụng</label
+              >
+              <select
+                id="av-target"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold"
+              >
+                <option value="all">Tất cả khách hàng</option>
+                <option value="new">Khách hàng mới (0 đơn)</option>
+                <option value="returning">Khách hàng cũ (≥ 1 đơn)</option>
+                <option value="loyal">Khách đặt nhiều lần (≥ 2 đơn)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onclick="closeModal('modal-admin-voucher')"
+              class="btn-smooth px-4 py-2 rounded-xl bg-slate-100 text-slate-600 text-sm font-semibold"
+            >
+              Hủy
+            </button>
+            <button
+              type="submit"
+              class="btn-smooth btn-cta glow-violet px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold"
+            >
+              Tạo & Phát Voucher
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <!-- 11. RESET MODAL -->
     <div
@@ -2580,6 +2709,63 @@
           return `${v.voucherCode} (-${v.voucherValue}%${v.voucherMaxDiscount ? `, tối đa ${formatVND(v.voucherMaxDiscount)}` : ""})`;
         }
         return `${v.voucherCode} (-${formatVND(v.voucherValue)})`;
+      }
+      const VOUCHER_TARGETS = {
+        all: {
+          label: "Tất cả khách hàng",
+          cls: "bg-slate-100 text-slate-700 border-slate-200",
+        },
+        new: {
+          label: "Khách hàng mới (0 đơn)",
+          cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        },
+        returning: {
+          label: "Khách hàng cũ (≥ 1 đơn)",
+          cls: "bg-blue-50 text-blue-700 border-blue-200",
+        },
+        loyal: {
+          label: "Khách đặt nhiều lần (≥ 2 đơn)",
+          cls: "bg-amber-50 text-amber-800 border-amber-200",
+        },
+      };
+
+      function getCustomerCompletedCount(userId) {
+        return db.bookings.filter(
+          (b) => b.customerId === userId && b.status === "completed",
+        ).length;
+      }
+
+      function isCustomerEligibleForVoucher(user, voucher) {
+        if (!user || user.role !== "customer" || !voucher) return false;
+        const target = voucher.targetAudience || "all";
+        const completedCount = getCustomerCompletedCount(user.id);
+        if (target === "all") return true;
+        if (target === "new") return completedCount === 0;
+        if (target === "returning") return completedCount >= 1;
+        if (target === "loyal") return completedCount >= 2;
+        return true;
+      }
+
+      function syncCustomerEligibleVouchers(user) {
+        if (!user || user.role !== "customer") return;
+        if (!Array.isArray(user.vouchers)) user.vouchers = [];
+        if (!Array.isArray(user.claimedVouchers)) {
+          const usedCodes = db.bookings
+            .filter((b) => b.customerId === user.id && b.voucherCode)
+            .map((b) => b.voucherCode);
+          user.claimedVouchers = Array.from(
+            new Set([...user.vouchers, ...usedCodes]),
+          );
+        }
+        db.vouchers.forEach((v) => {
+          if (
+            !user.claimedVouchers.includes(v.code) &&
+            isCustomerEligibleForVoucher(user, v)
+          ) {
+            user.vouchers.push(v.code);
+            user.claimedVouchers.push(v.code);
+          }
+        });
       }
 
       function getISODate(offset = 0) {
@@ -3459,14 +3645,6 @@
             ? '<i class="fa-regular fa-eye"></i>'
             : '<i class="fa-regular fa-eye-slash"></i>';
       }
-      function quickFillLogin(email, pass) {
-        document.getElementById("login-email").value = email;
-        document.getElementById("login-pass").value = pass;
-        setFieldErr("err-login-general", "");
-        validateLoginField("email");
-        validateLoginField("pass");
-        showToast("Đã điền tài khoản Demo, bấm Đăng nhập!", "info");
-      }
       function validateLoginField(f) {
         if (f === "email") {
           const v = document.getElementById("login-email").value.trim();
@@ -3622,6 +3800,7 @@
           vouchers: ["CHAO10"],
         };
         db.users.push(u);
+        syncCustomerEligibleVouchers(u);
         db.currentUserId = u.id;
         saveDB();
         document.getElementById("form-register").reset();
@@ -4090,7 +4269,7 @@
                           bookingState.date === d.iso &&
                           bookingState.slotId === sl.id;
                         if (booked)
-                          return `<td class="p-1.5 text-center"><button type="button" disabled class="slot-cell w-full py-2.5 px-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-400 font-semibold cursor-not-allowed line-through">Đã có lịch</button></td>`;
+                          return `<td class="p-1.5 text-center"><button type="button" disabled class="slot-cell w-full py-2.5 px-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-400 font-semibold cursor-not-allowed">Đã có lịch</button></td>`;
                         if (isBlocked)
                           return `<td class="p-1.5 text-center"><button type="button" disabled class="slot-cell w-full py-2.5 px-2 rounded-xl bg-slate-200 text-slate-500 font-semibold cursor-not-allowed">Nghỉ / Khóa</button></td>`;
                         if (isSel)
@@ -4406,13 +4585,33 @@
         showToast("Đã xác nhận báo giá!", "success");
         renderCustomerOrders();
       }
+      function refundBookingVoucher(b) {
+        if (!b || !b.voucherCode || !b.customerId) return false;
+        const u = db.users.find((x) => x.id === b.customerId);
+        if (!u) return false;
+        if (!Array.isArray(u.vouchers)) u.vouchers = [];
+        if (!u.vouchers.includes(b.voucherCode)) {
+          u.vouchers.push(b.voucherCode);
+          return true;
+        }
+        return false;
+      }
+
       function customerCancelBooking(id) {
         const b = db.bookings.find((x) => x.id === id);
-        if (!b) return;
+        if (!b || ["cancelled", "rejected", "completed"].includes(b.status))
+          return;
         b.status = "cancelled";
+        const refunded = refundBookingVoucher(b);
         saveDB();
-        showToast("Đã hủy đơn hàng.", "warning");
+        showToast(
+          refunded
+            ? `Đã hủy đơn hàng và hoàn lại mã ${b.voucherCode} vào kho ưu đãi!`
+            : "Đã hủy đơn hàng.",
+          "warning",
+        );
         renderCustomerOrders();
+        renderCustomerRewards();
       }
 
       function openFlexibleReviewModal(bookingId) {
@@ -4908,16 +5107,28 @@
         const b = db.bookings.find(
           (x) => x.id === document.getElementById("r-booking-id").value,
         );
+        if (!b || ["cancelled", "rejected", "completed"].includes(b.status))
+          return;
         b.rejectReason = document.getElementById("r-reason").value.trim();
         b.status = "rejected";
+        const refunded = refundBookingVoucher(b);
         saveDB();
         closeModal("modal-reject");
-        showToast("Đã từ chối đơn hàng.", "warning");
+        showToast(
+          refunded
+            ? `Đã từ chối đơn và hoàn lại mã ${b.voucherCode} cho khách.`
+            : "Đã từ chối đơn hàng.",
+          "warning",
+        );
         renderStaffDashboard();
       }
       function staffCompleteBooking(id) {
         const b = db.bookings.find((x) => x.id === id);
         b.status = "completed";
+        if (b.customerId) {
+          const cust = db.users.find((u) => u.id === b.customerId);
+          if (cust) syncCustomerEligibleVouchers(cust);
+        }
         saveDB();
         showToast(
           "Đã hoàn thành! Thu nhập & KPI tháng đã được cộng tự động.",
@@ -4942,6 +5153,7 @@
           "orders",
           "locations",
           "services",
+          "vouchers",
           "schedules",
           "reviews",
         ].forEach((t) =>
@@ -4995,6 +5207,7 @@
         renderAdminOrdersTable();
         renderAdminLocations();
         renderAdminServicesList();
+        renderAdminVouchersList();
         populateAdminScheduleStaffSelect();
         renderAdminScheduleGrid();
         populateAdminReviewFilters();
@@ -5490,6 +5703,142 @@
         db.services = db.services.filter((s) => s.id !== id);
         saveDB();
         showToast("Đã xóa dịch vụ.", "warning");
+        renderAdminDashboard();
+      }
+      // --- ADMIN VOUCHERS ---
+      function renderAdminVouchersList() {
+        const container = document.getElementById("admin-vouchers-list");
+        if (!container) return;
+        container.innerHTML = db.vouchers.length
+          ? db.vouchers
+              .map((v) => {
+                const tg =
+                  VOUCHER_TARGETS[v.targetAudience || "all"] ||
+                  VOUCHER_TARGETS.all;
+                const holdersCount = db.users.filter(
+                  (u) =>
+                    u.role === "customer" &&
+                    Array.isArray(u.vouchers) &&
+                    u.vouchers.includes(v.code),
+                ).length;
+                const discountText =
+                  v.type === "percent"
+                    ? `Giảm ${v.value}%${v.maxDiscount > 0 ? ` (tối đa ${formatVND(v.maxDiscount)})` : ""}`
+                    : `Giảm trực tiếp ${formatVND(v.value)}`;
+                return `
+                  <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold bg-amber-400 text-slate-900 px-2.5 py-1 rounded-lg">${v.code}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${tg.cls}">${tg.label}</span>
+                      </div>
+                      <h4 class="font-bold text-slate-900 text-sm pt-1">${v.title}</h4>
+                      <div class="text-xs text-violet-700 font-bold">${discountText}</div>
+                      <div class="text-xs text-slate-500">Đơn tối thiểu: <strong>${formatVND(v.minOrder)}</strong> • Đang có trong túi <strong>${holdersCount}</strong> khách</div>
+                    </div>
+                    <div class="flex justify-end pt-2 border-t border-slate-100">
+                      <button onclick="deleteAdminVoucher('${v.code}')" class="btn-smooth text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl">Xóa voucher</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 text-sm">Chưa có mã giảm giá nào.</div>`;
+      }
+
+      function openAdminVoucherModal() {
+        document.getElementById("av-code").value = "";
+        document.getElementById("av-title").value = "";
+        document.getElementById("av-type").value = "percent";
+        document.getElementById("av-value").value = "";
+        document.getElementById("av-max").value = 100000;
+        document.getElementById("av-min").value = 0;
+        document.getElementById("av-target").value = "all";
+        onAdminVoucherTypeChange();
+        openModal("modal-admin-voucher");
+      }
+
+      function onAdminVoucherTypeChange() {
+        const type = document.getElementById("av-type").value;
+        const lbl = document.getElementById("av-value-label");
+        const inp = document.getElementById("av-value");
+        const maxWrap = document.getElementById("av-max-wrap");
+        if (type === "percent") {
+          lbl.innerHTML = 'Mức giảm (%) <span class="text-rose-500">*</span>';
+          inp.placeholder = "VD: 20";
+          inp.max = 100;
+          maxWrap.classList.remove("hidden");
+        } else {
+          lbl.innerHTML =
+            'Số tiền giảm (VNĐ) <span class="text-rose-500">*</span>';
+          inp.placeholder = "VD: 50000";
+          inp.removeAttribute("max");
+          maxWrap.classList.add("hidden");
+        }
+      }
+
+      function submitAdminVoucher(e) {
+        e.preventDefault();
+        const code = document
+          .getElementById("av-code")
+          .value.trim()
+          .toUpperCase()
+          .replace(/\s+/g, "");
+        const title = document.getElementById("av-title").value.trim();
+        const type = document.getElementById("av-type").value;
+        const value = Number(document.getElementById("av-value").value);
+        const maxDiscount =
+          type === "percent"
+            ? Math.max(0, Number(document.getElementById("av-max").value) || 0)
+            : value;
+        const minOrder = Math.max(
+          0,
+          Number(document.getElementById("av-min").value) || 0,
+        );
+        const targetAudience = document.getElementById("av-target").value;
+
+        if (!code || value <= 0) {
+          showToast("Vui lòng nhập mã và mức giảm hợp lệ!", "error");
+          return;
+        }
+        if (type === "percent" && value > 100) {
+          showToast("Mức giảm phần trăm không được vượt quá 100%!", "error");
+          return;
+        }
+        if (db.vouchers.some((v) => v.code === code)) {
+          showToast("Mã voucher này đã tồn tại!", "error");
+          return;
+        }
+
+        db.vouchers.unshift({
+          code,
+          title,
+          type,
+          value,
+          maxDiscount,
+          minOrder,
+          targetAudience,
+        });
+
+        // Phát tự động vào túi của các khách hàng thuộc nhóm đối tượng đã chọn
+        db.users.forEach((u) => {
+          if (u.role === "customer") syncCustomerEligibleVouchers(u);
+        });
+
+        saveDB();
+        closeModal("modal-admin-voucher");
+        showToast(`Đã tạo và phát mã ${code} thành công!`, "success");
+        renderAdminDashboard();
+      }
+
+      function deleteAdminVoucher(code) {
+        db.vouchers = db.vouchers.filter((v) => v.code !== code);
+        db.users.forEach((u) => {
+          if (Array.isArray(u.vouchers))
+            u.vouchers = u.vouchers.filter((c) => c !== code);
+        });
+        saveDB();
+        showToast(`Đã xóa mã ${code}.`, "warning");
         renderAdminDashboard();
       }
 
