@@ -5061,7 +5061,7 @@
                         <div class="flex flex-wrap gap-1">${st.serviceIds.map(renderServiceBadge).join("")}</div>
                         <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-100">
                             <button onclick="viewAdminReviewsForStaff('${st.id}')" class="btn-smooth text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-xl">Xem đánh giá</button>
-                            <button onclick="openAdminStaffModal('${st.id}')" class="btn-smooth text-xs font-bold text-violet-700 bg-violet-50 hover:bg-violet-100 px-3 py-1.5 rounded-xl">Chỉnh sửa / Avatar</button>
+                            <button onclick="openAdminStaffModal('${st.id}')" class="btn-smooth text-xs font-bold text-violet-700 bg-violet-50 hover:bg-violet-100 px-3 py-1.5 rounded-xl">Chỉnh sửa</button>
                             ${
                               isActive
                                 ? `<button onclick="openTerminateModal('${st.id}')" class="btn-smooth text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl">Hủy hợp đồng</button>`
@@ -5078,7 +5078,7 @@
       function openAdminStaffModal(staffId = "") {
         const st = staffId ? getStaff(staffId) : null;
         document.getElementById("as-modal-title").textContent = st
-          ? "Chỉnh sửa nhân viên, Avatar & Lương KPI"
+          ? "Chỉnh sửa thông tin nhân viên"
           : "Thêm nhân viên mới";
         document.getElementById("as-id").value = st ? st.id : "";
         document.getElementById("as-name").value = st ? st.name : "";
