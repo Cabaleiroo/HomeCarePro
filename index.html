@@ -1761,7 +1761,7 @@
               onclick="submitFlexibleReview()"
               class="btn-smooth btn-cta glow-teal px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm"
             >
-              Gửi đánh giá đã chọn
+              Gửi đánh giá
             </button>
           </div>
         </div>
@@ -3375,7 +3375,7 @@
 
       function getStaffOverallRating(staffId) {
         const list = db.reviews.filter((r) => r.staffId === staffId);
-        if (!list.length) return { avg: 5.0, count: 0 };
+        if (!list.length) return { avg: 0, count: 0 };
         return {
           avg: (list.reduce((a, b) => a + b.rating, 0) / list.length).toFixed(
             1,
