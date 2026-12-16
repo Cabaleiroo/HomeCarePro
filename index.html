@@ -214,6 +214,20 @@
       }
 
       /* Timetable slot animation */
+      @keyframes slotExpand {
+        0% {
+          transform: scaleX(0.84) scaleY(0.92);
+          opacity: 0.85;
+        }
+        65% {
+          transform: scaleX(1.04) scaleY(1.03);
+          opacity: 1;
+        }
+        100% {
+          transform: scaleX(1) scaleY(1);
+          opacity: 1;
+        }
+      }
       @keyframes slotPulse {
         0%,
         100% {
@@ -224,17 +238,15 @@
         }
       }
       .slot-selected-pulse {
-        animation: slotPulse 1.8s infinite;
+        animation:
+          slotExpand 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+          slotPulse 1.8s 0.38s infinite;
       }
       .slot-cell {
-        transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .slot-cell:not(:disabled):hover {
         transform: translateY(-2px) scale(1.03);
-      }
-
-      .progress-fill {
-        transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -570,7 +582,9 @@
                 <div
                   class="overflow-x-auto rounded-2xl border border-slate-200"
                 >
-                  <table class="w-full text-xs border-collapse min-w-[680px]">
+                  <table
+                    class="w-full table-fixed text-xs border-collapse min-w-[740px]"
+                  >
                     <thead
                       id="bk-timetable-head"
                       class="bg-slate-50 border-b border-slate-200"
@@ -4273,8 +4287,8 @@
                         if (isBlocked)
                           return `<td class="p-1.5 text-center"><button type="button" disabled class="slot-cell w-full py-2.5 px-2 rounded-xl bg-slate-200 text-slate-500 font-semibold cursor-not-allowed">Nghỉ / Khóa</button></td>`;
                         if (isSel)
-                          return `<td class="p-1.5 text-center"><button type="button" onclick="selectBookingSlot('${d.iso}','${sl.id}')" class="slot-cell slot-selected-pulse w-full py-2.5 px-2 rounded-xl bg-teal-600 text-white font-bold shadow-md"><i class="fa-solid fa-check mr-1"></i>Đã chọn</button></td>`;
-                        return `<td class="p-1.5 text-center"><button type="button" onclick="selectBookingSlot('${d.iso}','${sl.id}')" class="slot-cell w-full py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold">Trống</button></td>`;
+                          return `<td class="p-1.5 text-center"><button type="button" onclick="selectBookingSlot('${d.iso}','${sl.id}')" class="slot-cell slot-selected-pulse w-full py-2.5 px-1.5 rounded-xl bg-teal-600 text-white font-bold shadow-md whitespace-nowrap"><i class="fa-solid fa-check mr-1"></i>Đã chọn</button></td>`;
+                        return `<td class="p-1.5 text-center"><button type="button" onclick="selectBookingSlot('${d.iso}','${sl.id}')" class="slot-cell w-full py-2.5 px-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold whitespace-nowrap">Trống</button></td>`;
                       })
                       .join("")}
                 </tr>
