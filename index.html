@@ -2356,7 +2356,7 @@
       class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
     >
       <div
-        class="modal-pop bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200"
+        class="modal-pop bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200"
       >
         <h3 class="text-base font-extrabold text-slate-900 mb-4">
           <i class="fa-solid fa-ticket text-violet-600 mr-1.5"></i>Tạo mã giảm giá mới
@@ -4606,8 +4606,8 @@
         saveDB();
         showToast(
           refunded
-            ? `Đã hủy đơn hàng và hoàn lại mã ${b.voucherCode} vào kho ưu đãi!`
-            : "Đã hủy đơn hàng.",
+            ? `Đã hủy đơn hàng và hoàn lại mã ${b.voucherCode}`
+            : "Đã hủy đơn hàng",
           "warning",
         );
         renderCustomerOrders();
