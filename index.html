@@ -1423,7 +1423,7 @@
             data-authtab="forgot"
             class="auth-tab-btn py-2 rounded-lg text-slate-600 hover:text-slate-900 transition"
           >
-            Quên MK
+            Quên mật khẩu?
           </button>
         </div>
 
@@ -1598,7 +1598,7 @@
             type="submit"
             class="btn-smooth btn-cta glow-teal w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl shadow-md"
           >
-            Đăng ký & Nhận mã CHAO10
+            Đăng ký
           </button>
         </form>
 
@@ -5179,7 +5179,7 @@
         document.getElementById("admin-kpi-cards").innerHTML = `
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase">Doanh thu hệ thống</div><div class="text-2xl font-extrabold text-violet-700 mt-1">${formatVND(rev)}</div></div>
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase">Tổng đơn hàng</div><div class="text-2xl font-extrabold text-slate-900 mt-1">${db.bookings.length}</div></div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase">Nhân viên</div><div class="text-2xl font-extrabold text-emerald-600 mt-1">${activeStaff} <span class="text-xs text-rose-500 font-bold">(${termStaff} hủy HĐ)</span></div></div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase">Nhân viên</div><div class="text-2xl font-extrabold text-emerald-600 mt-1">${activeStaff} <span class="text-xs text-rose-500 font-bold"></span></div></div>
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase">Tỉnh / Thành</div><div class="text-2xl font-extrabold text-blue-600 mt-1">${db.provinces.length}</div></div>
             `;
 
